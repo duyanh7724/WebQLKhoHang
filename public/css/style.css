@@ -1,0 +1,179 @@
+
+/* 🌐 Style chung cho SmartStock */
+
+/* Layout cơ bản */
+body, html {
+  background-color: #f4f4f7;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* Nút sidebar toggle */
+.toggle-btn {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  background: #f7b600;
+  color: #343a40;
+  border: none;
+  padding: .5rem .75rem;
+  border-radius: 4px;
+  font-size: 1.25rem;
+  z-index: 200;
+  transition: transform 0.2s;
+}
+.toggle-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Sidebar */
+#sidebar {
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  background: #343a40;
+  color: #fff;
+  transition: width .3s;
+  z-index: 100;
+}
+#sidebar.collapsed { width: 60px; }
+#sidebar.expanded { width: 240px; }
+#sidebar.collapsed:hover { width: 240px; }
+#sidebar .brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.brand img {
+  width: 60px;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+.brand-text {
+  font-weight: bold;
+  color: #f7b600;
+  white-space: nowrap;
+  transition: opacity .3s, width .3s, margin .3s;
+}
+#sidebar.collapsed .brand-text { opacity:0; width:0; margin:0; }
+#sidebar.collapsed:hover .brand-text,
+#sidebar.expanded .brand-text { opacity:1; width:auto; }
+
+#sidebar a {
+  display:flex;
+  align-items:center;
+  padding:.75rem 1rem;
+  color:#fff;
+  text-decoration:none;
+  transition:background .3s;
+}
+#sidebar a::before {
+  content:attr(data-icon);
+  display:inline-block;
+  width:24px;
+  text-align:center;
+  margin-right:1rem;
+  font-size:1.2rem;
+}
+.label {
+  white-space:nowrap;
+  transition:opacity .3s, width .3s, margin .3s;
+}
+#sidebar.collapsed a .label { opacity:0; width:0; margin:0; }
+#sidebar.collapsed:hover a .label,
+#sidebar.expanded a .label { opacity:1; width:auto; margin-left:.5rem; }
+#sidebar a:hover {
+  background:rgba(247,182,0,0.2);
+  color:#343a40;
+}
+#sidebar a.active {
+  background:#f7b600;
+  color:#343a40 !important;
+}
+
+/* Nội dung chính */
+.content {
+  transition: margin-left .3s;
+  padding-top: 10px;
+}
+#sidebar.collapsed ~ .content { margin-left:60px; }
+#sidebar.collapsed:hover ~ .content,
+#sidebar.expanded ~ .content { margin-left:240px; }
+
+/* Hero Banner */
+.hero-banner {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 1rem;
+  margin: 0 0 20px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+.hero-banner .hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.hero-banner h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.hero-banner p {
+  font-size: 1.2rem;
+}
+.hero-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  z-index: 0;
+}
+.hero-banner img.active {
+  opacity: 1;
+}
+
+/* Icon mạng xã hội */
+.social-icon {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  object-fit: cover;
+}
+.social-icon:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 10px rgba(255,193,7,0.6);
+}
+
+/* Card & Form */
+.card {
+  border-radius: 12px;
+}
+.card-header {
+  border-radius: 12px 12px 0 0;
+}
+input.form-control {
+  border-radius: 8px;
+  padding: 10px;
+}
+button.btn {
+  font-weight: 500;
+  border-radius: 8px;
+}
